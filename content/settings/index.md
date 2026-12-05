@@ -7,12 +7,12 @@
 
 ## Learning objectives
 
-After this module you can navigate the seven tabs, know what each controls,
+After this module you can navigate the tabs, know what each controls,
 and understand the permission model before changing anything.
 
 ## 1. What the page is
 
-Seven tabs, each a real link (`?tab=…`), each with its own permission. The
+Each tab is a real link (`?tab=…`), each with its own permission. The
 tab bar **shows only the tabs your role can open**, and the page checks
 again before rendering. **Viewing** needs the view permission;
 **saving** needs SETTINGS.edit (the Users tab uses USERS.* instead).
@@ -22,7 +22,8 @@ again before rendering. **Viewing** needs the view permission;
 | **General** | [General](general/) | view / edit to save | Property identity, timezone, check-in/out windows, fees, email status |
 | **Payments** | [Payments](payments/) | edit (owner-only gateway forms) | Payment gateway configuration |
 | **Chatbot** | [Chatbot](chatbot/) | edit (owner-only) | Concierge property + bridge keys (website widget, staff handoff board) |
-| **PMS** | [PMS](pms/) | edit | PMS connections |
+| **PMS** | [PMS](pms/) | edit | PMS connections (planned) |
+| **Channel Sync** | [Channel Sync](channel-sync/) | edit (owner-only) | iCal import/export with OTAs — dates only; see the [honest declaration](../channel-sync/) |
 | **Users** | [Users](users/) | USERS.view / USERS.* to change | Staff accounts and roles |
 | **Modules** | [Modules](modules/) | view | Feature flags per module |
 | **Tax** | [Tax](tax/) | view | Tax configuration |

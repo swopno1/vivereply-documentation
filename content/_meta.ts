@@ -1,5 +1,7 @@
 export default {
   index: "Start Here",
+  "getting-started": "Getting Started",
+  "channel-sync": "OTA & Channel Sync",
   chatbot: "Chatbot",
   "admin-dashboard": "Admin Dashboard",
   bookings: "Bookings",

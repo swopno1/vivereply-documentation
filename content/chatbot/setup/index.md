@@ -1,56 +1,89 @@
 # Chatbot — Connecting a Property
 
 **What:** what makes the Chatbot know *your* rooms, rates, and domain —
-the tenant binding, the approved domain, the catalogue, and the bridge key.
+the tenant binding, the approved domain, the catalogue, and the keys.
 **Audience:** owners, technical staff.
 **Time to complete:** about 20 minutes.
 **Prerequisite:** the [Chatbot overview](..).
 
 ## Learning objectives
 
-After this module you understand the four things that connect a property,
-can run the connection checklist, and know where to look when the widget
-shows an error.
+After this module you understand the pieces that connect a property,
+can run the connection checklist, and know where to look when the
+widget shows an error.
 
-## 1. The tenant binding
+## 1. The three surfaces
 
-Each property is a **tenant** in the Chatbot (e.g. `krishnachura-retreat`).
-The binding connects the tenant to the property's Suite: the Chatbot calls
-the Suite's API for availability, quotes, and drafts.
+ViveReply runs as three connected pieces:
 
-The two applications keep **separate databases by design**, joined by HTTP
-and IDs — the Suite never writes to the Chatbot's database and vice versa.
-See [Glossary](../glossary) for the key terms.
+| Surface | Role |
+|---|---|
+| **Concierge app** (app.vivereply.com) | The brain: AI, conversation logic, billing. Holds no room/booking data. |
+| **PMS** (`<your-property>.vivereply.com`, or your own Suite) | The data: rooms, rates, bookings, payments — the single source of truth. |
+| **Guest website** | The shop window: guests browse, book, and chat. Holds no data; reads everything from the PMS API. |
 
-**Who does this:** the ViveReply team registers tenants (there's no public
-signup — by design). Owners get a login for their property.
+A chat message flows: guest → website widget → PMS chat API →
+Concierge → PMS API (availability / quote / booking draft) → reply.
 
-## 2. Approved domains
+The applications keep **separate databases by design**, joined by HTTP
+and IDs — the Suite never writes to the Chatbot's database and vice
+versa. See [Glossary](../glossary) for the key terms.
 
-The widget only runs on **approved domains**. Each tenant has
-`ApprovedDomain` rows — the property's website domain must have a row
-with **active** switched on, or the widget shows an error panel instead
-of the chat.
+**Who does this:** signup is self-serve at app.vivereply.com. Signing
+up creates your property and provisions your hosted PMS automatically
+(see [Getting Started](../../getting-started/)). Owners manage the
+connection themselves with the steps below.
 
-This is the most common setup failure: *everything is configured, but the
-domain row is missing or not active.* There is no Suite-side fix — the row
-must exist in the Chatbot's database.
+## 2. The secrets (each guards one door)
 
-**Check:** open your website. If you see an error panel instead of the chat
-button, the domain isn't approved. Contact support with your domain.
+| Secret | Direction | Where it lives |
+|---|---|---|
+| `WEB_API_SECRET` | Website ↔ PMS | Website + PMS server env (set at deploy; never in a browser) |
+| **Concierge connection secret** (`CONCIERGE_SHARED_SECRET`) | Concierge → PMS | PMS Settings → Chatbot (view/rotate there); same value pasted in Concierge booking-system settings |
+| **Bridge key** (`cb.…`) | PMS → Concierge (staff handoffs) | Minted in Concierge (Widget & keys); pasted in PMS Settings → Chatbot |
 
-## 3. The catalogue
+## 3. Approved domains
 
-The Chatbot maps its room list to the Suite's room types explicitly:
-each catalogue entry carries its own `suiteRoomId` (the Suite room's
-UUID), looked up by slug. If an entry points at the wrong UUID, the
-Chatbot quotes the wrong room's price with full confidence.
+The widget only runs on **approved domains**. In Concierge, open
+**Widget & keys → Widget domains** and add your website's domain with
+**active** on — or the widget shows "This chat isn't set up yet"
+instead of the chat.
 
-**Verify the mapping** whenever rooms are added or removed — order doesn't
-matter. This is a five-minute check that prevents the most embarrassing
+This is the most common setup failure: *everything is configured, but
+the domain row is missing or not active.*
+
+## 4. The room catalogue
+
+The Chatbot maps its room list to the booking system's room types.
+For Suite PMS properties the catalogue syncs from the PMS; for
+Cloudbeds/Mews properties it syncs from that system. **Verify the
+mapping** whenever rooms are added or removed — if an entry points at
+the wrong room, the Chatbot quotes the wrong price with full
+confidence. This five-minute check prevents the most embarrassing
 failure mode.
 
-## 4. The contract (spec v1)
+## 5. Connect the booking system (Concierge side)
+
+1. In Concierge: **Booking system** settings → choose **ViveReply
+   Suite** (or Cloudbeds / Mews).
+2. PMS URL: your PMS address (e.g. `https://yourproperty.vivereply.com`).
+3. Secret: the **Concierge connection secret** from PMS Settings →
+   Chatbot (Reveal → Copy there, paste here).
+4. **Test connection** — it should answer and sync your rooms. Save.
+
+## 6. Configure the PMS side
+
+In PMS **Settings → Chatbot** (see the
+[Chatbot Settings](../../settings/chatbot/) module):
+
+1. **Property key** = the key from Concierge's embed snippet
+   (`data-key="key-…"`).
+2. **Bridge key** = mint in Concierge (Widget & keys → Bridge keys;
+   shown once), paste here.
+3. **Chatbot app URL** empty (= app.vivereply.com). Save, then **Test
+   connection**.
+
+## 7. The contract (spec v1)
 
 The Suite exposes a minimal contract the Chatbot checks:
 
@@ -60,38 +93,27 @@ The Suite exposes a minimal contract the Chatbot checks:
 
 Run this URL in your browser. `{"ok":true}` means the wiring is alive.
 
-## 5. The bridge key (for staff handoff)
+## 8. Connection checklist
 
-To work handoffs from your Suite admin (**/admin/chatbot-admin**) or your
-own dashboard, mint a bridge key:
+1. Property created (self-serve signup) and PMS provisioned.
+2. Website domain approved + active in Concierge Widget domains.
+3. Booking system connected in Concierge; Test connection passes;
+   rooms synced.
+4. PMS Settings → Chatbot: property key + bridge key saved; Test
+   connection passes.
+5. Catalogue mapping verified against real rooms.
+6. Open your website, ask the chat "What rooms do you have?" — it
+   answers with your real rooms.
 
-1. In the Chatbot app: **Settings → Bridge keys** → mint, named e.g.
-   `demo1 dashboard`. Copy the secret immediately — it's shown once.
-2. In your Suite admin: paste it into **Settings → Chatbot** (stored
-   encrypted, no redeploy needed) — or set `CONCIERGE_BRIDGE_KEY` in your
-   hosting environment, which takes precedence.
-3. Open **/admin/chatbot-admin** — the queue loads.
-
-Full reference: [Bridge API](../bridge-api). Staff workflow:
-[Staff Handoff](../staff-handoff).
-
-## 6. Connection checklist
-
-1. Tenant created and bound to the property's Suite.
-2. `ApprovedDomain` row with **active** on for the website's domain.
-3. Catalogue mapped — each entry's `suiteRoomId` verified against the Suite's rooms.
-4. Ping answers `{"ok":true,"suiteVersion":1}`.
-5. Bridge key minted (for [staff handoff](../staff-handoff)).
-
-## 7. Troubleshooting
+## 9. Troubleshooting
 
 | Symptom | Check first |
 |---|---|
-| Widget error panel | The ApprovedDomain row — missing or not active. No Suite-side fix exists. |
-| Wrong room quoted | The catalogue's `suiteRoomId` mapping — verify each entry points at the right Suite room. |
+| "This chat isn't set up yet" | Domain not approved/active, or PMS property key ≠ Concierge embed key. |
+| Wrong room quoted | The catalogue mapping — verify each entry points at the right room. |
 | Ping fails | The Suite's ping route or the deployment — the property isn't connected. |
-| Auth to the Chatbot admin fails | The session secret must be set — without it, login fails *and* chat closes. |
-| Bridge API 401 | Key revoked — mint a new one in Settings → Bridge keys. |
+| Booking calls fail after secret rotation | Concierge still has the old connection secret — paste the new one (step 5). |
+| Bridge API 401 | Key revoked — mint a new one in Widget & keys. |
 
 More: [Troubleshooting](../troubleshooting).
 
