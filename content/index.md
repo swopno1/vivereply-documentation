@@ -30,6 +30,9 @@ figure looks wrong, go to the *Troubleshooting* section of the relevant
 module before escalating. Half of all "wrong numbers" turn out to be a
 business-day or filter misunderstanding.
 
+**New to ViveReply?** [Getting Started](getting-started/) — hosted
+signup, the 14-day trial, subscriptions and modules, pause/delete.
+
 **Start here:** [Signing In](access/) → [Admin Dashboard](admin-dashboard/)
 → [Bookings](bookings/).
 
@@ -53,6 +56,11 @@ Journey](website/booking/), [Explore](website/explore/), [Stories](website/stori
 
 **The machinery:** [Chatbot Admin](chatbot-admin/), [System
 Health](system/), [Audit Log](audit/).
+
+**Honest declarations:** [OTA & Channel Sync — What Works
+Today](channel-sync/) states plainly what our OTA sync does and does
+not do. [Integrations](integrations/) lists booking-system connection
+status without varnish.
 
 **The reference:** [Data-Flow Reference](data-flow/) — the bird's-eye
 technical map: entities, flows, invariants, and the anomaly watchlist.

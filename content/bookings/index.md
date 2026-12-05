@@ -75,6 +75,8 @@ history.
 | `/admin/bookings/new` | [New Booking](new/) | Taking a reservation at the desk |
 | `/admin/bookings/[id]` | [Booking Detail](detail/) | The booking's full record: guest, stay, payments, status history, actions |
 | `/admin/bookings/[id]/folio` | [Folio](detail/folio/) | The guest's bill: charges, payments, discounts, refunds, balance |
+| `/admin/bookings/calendar` | [Reservation Calendar](calendar/) | Tape chart: units × dates, drag-and-drop moves, OTA blocks |
+| `/admin/bookings/sources` | [Booking Sources](sources/) | Source report: bookings, room-nights, revenue per source; direct vs OTA |
 
 ## 4. How bookings connect to everything
 
@@ -97,6 +99,12 @@ This is why the module matters most:
   folios.
 - **Chatbot** — drafts arrive as PENDING bookings with codes like
   RES-202610-00003.
+- **Sources** — every booking is labelled by [source](sources/)
+  (direct website, Booking.com, Airbnb, telephone, …); the Source
+  report turns those labels into the direct-vs-OTA money picture.
+- **Channel sync** — OTA date blocks from [iCal feeds](../channel-sync/)
+  hold availability and show on the [calendar](calendar/); they are
+  blocks, not bookings.
 
 ## 5. Troubleshooting
 

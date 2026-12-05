@@ -29,8 +29,15 @@ raw hallucination), handoff to a human when stuck, and the business's voice
   takes payment itself and never invents a URL.
 - **Seasonal rates** — the catalogue supports flat nightly prices today;
   date-range rate rules are next.
-- **WhatsApp channel** — the handoff and chat model extends to WhatsApp
-  Business. Not live; don't promise it to guests yet.
+- **Messaging channels (WhatsApp, Messenger, Instagram, Telegram)** —
+  the handoff and chat model extends to these channels. **Coming soon,
+  not live**; the website chat is the live channel today. Don't promise
+  the others to guests yet.
+- **Full channel manager** — two-way OTA sync (rates/restrictions out,
+  full reservations in, OTA messaging) is planned via a Channex
+  integration. **Not built; no date promised.** Today, OTA connection
+  is iCal only — see
+  [OTA & Channel Sync — What Works Today](../../channel-sync/).
 
 ## 3. Current status
 
