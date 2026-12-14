@@ -33,6 +33,11 @@ business-day or filter misunderstanding.
 **New to ViveReply?** [Getting Started](getting-started/) — hosted
 signup, the 14-day trial, subscriptions and modules, pause/delete.
 
+**Work through your own AI agent:** [AI Agents](ai-agents/) — connect
+Claude Code, Gemini CLI, Cursor, or another MCP agent and ask it
+about bookings, availability, revenue, and guest chats (read-only
+today; the page states exactly what agents can and cannot do).
+
 **Start here:** [Signing In](access/) → [Admin Dashboard](admin-dashboard/)
 → [Bookings](bookings/).
 
