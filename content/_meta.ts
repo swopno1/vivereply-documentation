@@ -9,6 +9,7 @@ export default {
   housekeeping: "Housekeeping",
   "room-service": "Room Service",
   "chatbot-admin": "Chatbot Admin",
+  "ai-agents": "AI Agents",
   integrations: "Integrations",
   inventory: "Inventory",
   purchasing: "Purchasing",
