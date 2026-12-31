@@ -5,6 +5,7 @@ const withNextra = nextra({
 })
 
 export default withNextra({
-  // Serve under www.vivereply.com/docs via rewrite from the main site
+  // Serve under www.vivereply.com/docs via Caddy path routing
   basePath: '/docs',
+  output: 'standalone',
 })

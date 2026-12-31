@@ -1,0 +1,9 @@
+services:
+  vivereply-docs:
+    build: .
+    container_name: vivereply-docs
+    restart: unless-stopped
+    networks: [vivescript-net]
+networks:
+  vivescript-net:
+    external: true
